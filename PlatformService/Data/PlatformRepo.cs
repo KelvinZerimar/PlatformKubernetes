@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using PlatformsService.Models;
 
 namespace PlatformsService.Data
@@ -20,19 +21,19 @@ namespace PlatformsService.Data
             _context.Platforms.Add(plat);
         }
 
-        public IEnumerable<Platform> GetAllPlatforms()
+        public Task<List<Platform>> GetAllPlatformsAsync(CancellationToken cancellationToken)
         {
-            return _context.Platforms.ToList();
+            return _context.Platforms.ToListAsync(cancellationToken);
         }
 
-        public Platform GetPlatformById(int id)
+        public Task<Platform?> GetPlatformByIdAsync(int id, CancellationToken cancellationToken)
         {
-            return _context.Platforms.FirstOrDefault(p=>p.Id == id);
+            return _context.Platforms.FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
         }
 
-        public bool SaveChanges()
+        public async Task<bool> SaveChangesAsync(CancellationToken cancellationToken)
         {
-            return (_context.SaveChanges() >= 0);
+            return await _context.SaveChangesAsync(cancellationToken) >= 0;
         }
     }
 
