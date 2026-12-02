@@ -1,5 +1,3 @@
-using Microsoft.Extensions.DependencyInjection;
-
 namespace PlatformsService.Data
 {
     public static class PrepDb
@@ -7,7 +5,7 @@ namespace PlatformsService.Data
         public static void PrepPopulation(IApplicationBuilder app){
             using (var serviceScope = app.ApplicationServices.CreateScope())
             {   
-                SeedData(serviceScope.ServiceProvider.GetRequiredService<AppDbContext>());
+                SeedData(serviceScope.ServiceProvider.GetService<AppDbContext>());
             }
         }
         private static void SeedData(AppDbContext context)
