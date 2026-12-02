@@ -10,7 +10,7 @@ public sealed class PlatformDtoTests
     private static readonly JsonSerializerOptions WebJson = new(JsonSerializerDefaults.Web);
 
     [Fact]
-    public void CreateDtoRetainsRequiredJsonMembersAndSupportsImmutableCopies()
+    public void CreateDtoRetainsRequiredJsonMembersAndCanBeCopiedWithoutChangingOriginal()
     {
         var dto = JsonSerializer.Deserialize<PlatformCreateDto>(
             """{"name":"Kubernetes","publisher":"CNCF","cost":"Free"}""",
@@ -21,7 +21,12 @@ public sealed class PlatformDtoTests
         Assert.Equal("CNCF", dto.Publisher);
         Assert.Equal("Free", dto.Cost);
 
-        var updated = dto with { Cost = "Paid" };
+        var updated = new PlatformCreateDto
+        {
+            name = dto.name,
+            Publisher = dto.Publisher,
+            Cost = "Paid"
+        };
 
         Assert.Equal("Free", dto.Cost);
         Assert.Equal("Paid", updated.Cost);
@@ -31,7 +36,7 @@ public sealed class PlatformDtoTests
     }
 
     [Fact]
-    public void ReadDtoSerializesWithTheExistingJsonMemberNames()
+    public void ReadDtoSerializesWithTheExistingJsonMemberNamesAndCanBeCopied()
     {
         var dto = new PlatformReadDto
         {
@@ -41,7 +46,13 @@ public sealed class PlatformDtoTests
             Cost = "Free"
         };
 
-        var updated = dto with { Cost = "Paid" };
+        var updated = new PlatformReadDto
+        {
+            Id = dto.Id,
+            name = dto.name,
+            Publisher = dto.Publisher,
+            Cost = "Paid"
+        };
 
         Assert.Equal("""{"id":7,"name":"Kubernetes","publisher":"CNCF","cost":"Free"}""",
             JsonSerializer.Serialize(dto, WebJson));

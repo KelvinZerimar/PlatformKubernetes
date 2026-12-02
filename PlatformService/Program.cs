@@ -3,6 +3,9 @@ using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 using PlatformsService.Data;
 using PlatformsService.Profiles;
+using PlatformService.Features.Platforms.CreatePlatform;
+using PlatformService.Features.Platforms.GetPlatformById;
+using PlatformService.Features.Platforms.ListPlatforms;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -28,6 +31,11 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 PrepDb.PrepPopulation(app);
+
+var platforms = app.MapGroup("/Api/Platforms");
+platforms.MapListPlatforms();
+platforms.MapGetPlatformById();
+platforms.MapCreatePlatform();
 
 app.Run();
 
