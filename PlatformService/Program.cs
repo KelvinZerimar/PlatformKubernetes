@@ -1,6 +1,9 @@
 
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
+using PlatformService.Features.Platforms.GetPlatformById;
+using PlatformService.Features.Platforms.ListPlatforms;
+using PlatformService.Features.Platforms.CreatePlatform;
 using PlatformsService.Data;
 using PlatformsService.Profiles;
 
@@ -10,8 +13,6 @@ var builder = WebApplication.CreateBuilder(args);
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-// Add services to the container.
-builder.Services.AddControllers();
 builder.Services.AddDbContext<AppDbContext>(opt => 
     opt.UseInMemoryDatabase("InMem"));
 builder.Services.AddScoped<IPlatformRepo, PlatformRepo>();
@@ -28,6 +29,10 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 PrepDb.PrepPopulation(app);
+var platformEndpoints = app.MapGroup("/Api/Platforms");
+platformEndpoints.MapListPlatforms();
+platformEndpoints.MapGetPlatformById();
+platformEndpoints.MapCreatePlatform();
 
 app.Run();
 

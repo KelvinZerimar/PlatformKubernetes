@@ -4,10 +4,10 @@ namespace PlatformsService.Data
 {
     public interface IPlatformRepo
     {
-        bool SaveChanges();
+        Task<bool> SaveChangesAsync(CancellationToken cancellationToken);
 
-        IEnumerable<Platform> GetAllPlatforms();
-        Platform GetPlatformById(int id);
+        Task<List<Platform>> GetAllPlatformsAsync(CancellationToken cancellationToken);
+        Task<Platform?> GetPlatformByIdAsync(int id, CancellationToken cancellationToken);
         void CreatePlatform(Platform plat);
         
     }
