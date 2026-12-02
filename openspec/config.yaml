@@ -1,5 +1,31 @@
 schema: spec-driven
 
+context: |
+  Stack técnico: C# 12 / .NET 10 (ASP.NET Core Minimal APIs).
+  Arquitectura: Vertical Slice Architecture (cada feature autocontenida en su propia carpeta).
+  Convenciones:
+  - Código, identificadores y commits en inglés; especificaciones y documentación en español.
+  - Usar TypedResults (Results<Ok<T>, NotFound, ValidationProblem, ...>) en todos los endpoints para contratos OpenAPI estrictos.
+  - Modelos de entrada/salida inmutables mediante 'record' y validaciones explícitas.
+  - Evitar capas horizontales innecesarias (no crear servicios genéricos compartidos si la lógica pertenece a un único slice).
+  - Reutilizar infraestructura transversal existente en Shared/ o Common/ antes de crear nuevas abstracciones.
+  - Testing obligatorio con xUnit/NUnit y WebApplicationFactory para pruebas de integración de cada slice.
+
+rules:
+  proposal:
+    - Definir explícitamente qué queda FUERA de alcance (Non-goals).
+    - Indicar qué Vertical Slices existentes se verán afectados o si se crea uno nuevo.
+  specs:
+    - Redactar escenarios en formato Given/When/Then cubriendo casos de éxito, validación (400) y errores de negocio (404/409/422).
+    - Marcar requisitos como ADDED, MODIFIED o REMOVED.
+  design:
+    - Listar las rutas exactas de los archivos dentro de Features/<Dominio>/<CasoDeUso>/.
+    - Especificar el contrato HTTP (método, ruta, Request DTO, Response DTO y códigos de estado).
+    - Prohibir añadir paquetes NuGet externos sin aprobación explícita.
+  tasks:
+    - Dividir en tareas pequeñas (implementación del slice, registro de endpoint, tests unitarios/integración).
+    - Incluir siempre una tarea final ejecutando 'dotnet build' y 'dotnet test' sin advertencias ni errores.
+
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.
 # Include constraints an agent cannot infer by reading the code.
